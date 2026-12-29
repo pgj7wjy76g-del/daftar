@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>DAFTAR | دفتر</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">د</span><span><b>DAFTAR</b><small>YOUR MONEY. UNDER CONTROL.</small></span></a>
+      <nav>
+        <button class="nav-link active" data-view="dashboard">◈ <span>الرئيسية</span></button>
+        <button class="nav-link" data-view="transactions">↕ <span>المعاملات</span></button>
+        <button class="nav-link" data-view="debts">⇄ <span>الديون</span></button>
+        <button class="nav-link" data-view="budgets">▤ <span>الميزانيات</span></button>
+        <button class="nav-link" data-view="reports">▥ <span>التقارير</span></button>
+        <button class="nav-link" data-view="settings">⚙ <span>الإعدادات</span></button>
+      </nav>
+      <div class="sidebar-note"><span class="dot"></span> بياناتك محفوظة على هذا الجهاز</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">مساحة أموالك الشخصية</p><h1 id="page-title">لوحة التحكم</h1></div>
+        <div class="top-actions"><span class="currency-pill">IQD · دينار عراقي</span><button class="avatar" title="حسابك">م</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-card">
+          <div><p class="eyebrow gold-text">مرحباً بك في دفتر</p><h2>خلّي أموالك<br><em>تشتغل بوضوح.</em></h2><p>تابع دخلك ومصاريفك وديونك من مكان واحد.</p><button class="btn gold-btn" data-open="transaction-modal">+ أضف معاملة</button></div>
+          <div class="welcome-art" aria-hidden="true"><div class="coin coin-one">د.ع</div><div class="coin coin-two">د</div><div class="ring"></div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>الرصيد الحالي</span><strong id="stat-balance">0 د.ع</strong><small>الدخل ناقص المصاريف</small></article>
+          <article class="stat-card"><span>إجمالي الدخل</span><strong class="positive" id="stat-income">0 د.ع</strong><small>كل الإيرادات المسجلة</small></article>
+          <article class="stat-card"><span>إجمالي المصاريف</span><strong id="stat-expense">0 د.ع</strong><small>كل النفقات المسجلة</small></article>
+          <article class="stat-card"><span>الديون المتبقية</span><strong id="stat-debt">0 د.ع</strong><small>المبالغ التي عليك دفعها</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-heading"><div><p class="eyebrow">آخر النشاطات</p><h3>أحدث المعاملات</h3></div><button class="text-btn" data-goto="transactions">عرض الكل ←</button></div><div id="recent-list" class="table-wrap"><p class="empty">لا توجد معاملات بعد. أضف أول دخل أو مصروف.</p></div></section>
+          <section class="panel"><div class="panel-heading"><div><p class="eyebrow">نظرة سريعة</p><h3>ملخص الشهر</h3></div></div><div class="month-summary"><div><span>الدخل</span><b class="positive" id="month-income">0 د.ع</b></div><div><span>المصاريف</span><b id="month-expense">0 د.ع</b></div><div class="progress-track"><span id="expense-progress"></span></div><small id="month-hint">سجّل معاملاتك حتى يظهر ملخصك.</small></div></section>
+        </div>
+      </section>
+
+      <section class="view" id="view-transactions">
+        <div class="section-head"><div><p class="eyebrow">السجل المالي</p><h2>المعاملات</h2><p>أضف وتابع كل حركة مالية.</p></div><button class="btn gold-btn" data-open="transaction-modal">+ معاملة جديدة</button></div>
+        <div class="panel"><div class="filters"><input id="transaction-search" placeholder="ابحث بالوصف أو التصنيف..."><select id="type-filter"><option value="all">كل الأنواع</option><option value="income">دخل</option><option value="expense">مصروف</option></select></div><div id="transactions-list" class="table-wrap"></div></div>
+      </section>
+
+      <section class="view" id="view-debts">
+        <div class="section-head"><div><p class="eyebrow">التزاماتك</p><h2>الديون</h2><p>تابع المبالغ التي عليك أو لك.</p></div><button class="btn gold-btn" data-open="debt-modal">+ أضف ديناً</button></div>
+        <div class="stats-grid two"><article class="stat-card"><span>ديون عليك</span><strong id="debt-owed">0 د.ع</strong></article><article class="stat-card"><span>ديون لك</span><strong class="positive" id="debt-owned">0 د.ع</strong></article></div>
+        <div class="panel"><div id="debts-list" class="table-wrap"></div></div>
+      </section>
+
+      <section class="view" id="view-budgets">
+        <div class="section-head"><div><p class="eyebrow">خطتك الشهرية</p><h2>الميزانيات</h2><p>حدد سقفاً للمصاريف حسب التصنيف.</p></div><button class="btn gold-btn" data-open="budget-modal">+ ميزانية جديدة</button></div>
+        <div id="budgets-list" class="budget-grid"></div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="section-head"><div><p class="eyebrow">أرقامك بوضوح</p><h2>التقارير</h2><p>ملخص إجمالي حسب البيانات المسجلة.</p></div><button class="btn outline-btn" id="export-btn">تنزيل CSV</button></div>
+        <div class="stats-grid"><article class="stat-card"><span>صافي الرصيد</span><strong id="report-balance">0 د.ع</strong></article><article class="stat-card"><span>عدد المعاملات</span><strong id="report-count">0</strong></article><article class="stat-card"><span>متوسط المصروف</span><strong id="report-average">0 د.ع</strong></article><article class="stat-card"><span>عدد الميزانيات</span><strong id="report-budgets">0</strong></article></div>
+        <div class="panel"><h3>المصاريف حسب التصنيف</h3><div id="category-report" class="category-report"><p class="empty">لا توجد بيانات كافية بعد.</p></div></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-head"><div><p class="eyebrow">التفضيلات والبيانات</p><h2>الإعدادات</h2><p>تحكم ببيانات دفتر على هذا الجهاز.</p></div></div>
+        <div class="panel settings-panel"><h3>النسخ الاحتياطي</h3><p>نزّل نسخة JSON من بياناتك للاحتفاظ بها أو استعادتها لاحقاً.</p><div class="button-row"><button class="btn gold-btn" id="backup-btn">تنزيل نسخة احتياطية</button><label class="btn outline-btn file-label">استعادة نسخة<input type="file" id="restore-input" accept="application/json"></label></div><hr><h3>إدارة البيانات</h3><p class="danger-text">حذف البيانات نهائي من هذا المتصفح ولا يمكن التراجع عنه.</p><button class="btn danger-btn" id="clear-btn">حذف جميع البيانات</button></div>
+        <div class="notice"><b>ملاحظة الخصوصية:</b> هذه النسخة تحفظ بياناتك محلياً داخل المتصفح باستخدام LocalStorage. لا يوجد تسجيل دخول أو مزامنة سحابية في هذه النسخة.</div>
+      </section>
+      <footer>DAFTAR <span>•</span> نسخة تجريبية محلية · صُنع بعناية</footer>
+    </main>
+  </div>
+
+  <dialog id="transaction-modal" class="modal"><form id="transaction-form" method="dialog"><div class="modal-head"><div><p class="eyebrow">حركة مالية جديدة</p><h3>إضافة معاملة</h3></div><button type="button" class="close-btn" data-close>×</button></div><label>نوع المعاملة<select name="type" required><option value="expense">مصروف</option><option value="income">دخل</option></select></label><label>المبلغ بالدينار العراقي<input name="amount" type="number" min="1" step="1" required placeholder="مثلاً 25000"></label><label>الوصف<input name="description" maxlength="80" required placeholder="مثلاً: راتب، طعام، نقل"></label><label>التصنيف<select name="category"><option>عام</option><option>راتب</option><option>طعام</option><option>نقل</option><option>سكن</option><option>فواتير</option><option>صحة</option><option>تسوق</option><option>تعليم</option><option>ترفيه</option><option>أخرى</option></select></label><label>التاريخ<input name="date" type="date" required></label><button class="btn gold-btn full-btn">حفظ المعاملة</button></form></dialog>
+
+  <dialog id="debt-modal" class="modal"><form id="debt-form" method="dialog"><div class="modal-head"><div><p class="eyebrow">سجل الالتزامات</p><h3>إضافة دين</h3></div><button type="button" class="close-btn" data-close>×</button></div><label>نوع الدين<select name="direction"><option value="owed">دين عليّ</option><option value="owned">دين لي</option></select></label><label>اسم الشخص أو الجهة<input name="person" maxlength="70" required></label><label>المبلغ<input name="amount" type="number" min="1" required></label><label>ملاحظة<input name="note" maxlength="100" placeholder="اختياري"></label><label>تاريخ الاستحقاق<input name="due" type="date"></label><button class="btn gold-btn full-btn">حفظ الدين</button></form></dialog>
+
+  <dialog id="budget-modal" class="modal"><form id="budget-form" method="dialog"><div class="modal-head"><div><p class="eyebrow">حدود الإنفاق</p><h3>إنشاء ميزانية</h3></div><button type="button" class="close-btn" data-close>×</button></div><label>التصنيف<select name="category"><option>طعام</option><option>نقل</option><option>سكن</option><option>فواتير</option><option>صحة</option><option>تسوق</option><option>تعليم</option><option>ترفيه</option><option>عام</option></select></label><label>الحد الشهري بالدينار<input name="limit" type="number" min="1" required></label><button class="btn gold-btn full-btn">حفظ الميزانية</button></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
